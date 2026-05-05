@@ -91,7 +91,7 @@ export const RemotionRoot: React.FC = () => {
           offerSub:        "今晚限定・數量有限",
           originalPrice:   "NT$120",
           salePrice:       "NT$80",
-          location:        "📍 士林夜市・A-08 號攤位",
+          location:        "📍 台灣夜市・A-888 號攤位",
           socialHandle:    "@alwaysenlife  •  #臭豆腐",
         }}
       />
