@@ -14,14 +14,14 @@ import { fade } from "@remotion/transitions/fade";
 import { wipe } from "@remotion/transitions/wipe";
 import { loadFont as loadCaveat }      from "@remotion/google-fonts/Caveat";
 import { loadFont as loadNunito }      from "@remotion/google-fonts/Nunito";
-import { loadFont as loadMaShanZheng } from "@remotion/google-fonts/MaShanZheng";
 import { loadFont as loadNotoSerifTC } from "@remotion/google-fonts/NotoSerifTC";
 import { z } from "zod";
 
 const { fontFamily: enBrushFont } = loadCaveat("normal", { weights: ["700"] });
 const { fontFamily: enSerifFont } = loadNunito("normal", { weights: ["600", "800"], subsets: ["latin"] });
-const { fontFamily: zhBrushFont } = loadMaShanZheng("normal", { weights: ["400"] });
-const { fontFamily: zhSerifFont } = loadNotoSerifTC("normal", { weights: ["400", "600", "700"] });
+const { fontFamily: zhSerifFont } = loadNotoSerifTC("normal", { weights: ["400", "600", "700", "900"] });
+// zhBrushFont 直接重用 zhSerifFont weight 900 作為繁體粗體標題字
+const zhBrushFont = zhSerifFont;
 
 // ── Color Tokens ─────────────────────────────────────────────────────────────
 const C = {
@@ -552,7 +552,7 @@ const Scene4: React.FC<S4Props> = ({
 };
 
 // ── Root composition ─────────────────────────────────────────────────────────
-export const StinkyTofuStory: React.FC<VideoProps> = (props) => {
+export const PromoTemplate: React.FC<VideoProps> = (props) => {
   const brushFont = props.locale === "zh" ? zhBrushFont : enBrushFont;
   const serifFont = props.locale === "zh" ? zhSerifFont : enSerifFont;
   const fonts: FontProps = { brushFont, serifFont };
